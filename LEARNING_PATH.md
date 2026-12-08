@@ -1,6 +1,6 @@
 # Go by Tests 学習順ガイド
 
-[Go by Tests の公開ページ](https://tonbiattack.github.io/go-by-tests/)には、Go 1.22の挙動を確認する34テーマがあります。このガイドでは、暗記ではなく **Source → Test → 観測結果** の順で、実際に挙動を確かめながら進める順序を示します。
+[Go by Tests の公開ページ](https://tonbiattack.github.io/go-by-tests/)には、Go 1.22の挙動を確認する37テーマがあります。このガイドでは、暗記ではなく **Source → Test → 観測結果** の順で、実際に挙動を確かめながら進める順序を示します。
 
 > **基本の進め方**: テスト名を先に読み、結果を予想し、Sourceを一行だけ変えて失敗を観測してから、最小の変更で元のテストを通します。
 

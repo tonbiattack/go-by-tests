@@ -196,7 +196,7 @@ UI に分類機能を追加すること自体は必須ではない。分類管�
 4. 一度に大量追加せず、意味のまとまり単位で実装する
 5. Source / Test / Metadata / 説明を同期する
 6. `gofmt` と `go test ./...` を実行する
-7. `pnpm check`、静的ビルド、リンク検査を通す
+7. `pnpm check`、`pnpm verify:docs`、静的ビルド、リンク検査を通す
 8. テーマ数が変わる場合は README / LEARNING_PATH も更新する
 
 ## 完了条件

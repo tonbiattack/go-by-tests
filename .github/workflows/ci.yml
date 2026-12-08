@@ -29,6 +29,8 @@ jobs:
           cache: pnpm
       - name: Install site dependencies
         run: pnpm install --frozen-lockfile
+      - name: Verify documented lesson counts
+        run: pnpm verify:docs
       - name: Build static site
         run: GITHUB_ACTIONS=true pnpm build
       - name: Verify GitHub Pages links
