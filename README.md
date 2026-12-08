@@ -17,14 +17,14 @@
 
 ## 学習マップ
 
-全 **34 テーマ**を7カテゴリに分けています。初めての場合は **Language → Collections → Error Handling → Concurrency** の順に進むと、値の表現、可変状態、失敗、並行処理を段階的に確認できます。気になる挙動から直接始めても構いません。
+全 **37 テーマ**を7カテゴリに分けています。初めての場合は **Language → Collections → Error Handling → Concurrency** の順に進むと、値の表現、可変状態、失敗、並行処理を段階的に確認できます。気になる挙動から直接始めても構いません。
 
 | カテゴリ | テーマ数 | まず読むテーマ | 身に付ける問い |
 |---|---:|---|---|
-| Language | 7 | [`string: len`](https://tonbiattack.github.io/go-by-tests/go/string/utf8-length/) | `string`、`rune`、`interface`、`range` の実行時の扱いをどう区別するか。 |
-| Collections | 5 | [`slice: append`](https://tonbiattack.github.io/go-by-tests/go/slice/append-backing-array/) | sliceの共有、`nil`、mapのゼロ値、コピーをどう扱うか。 |
+| Language | 8 | [`string: len`](https://tonbiattack.github.io/go-by-tests/go/string/utf8-length/) | `string`、`rune`、`interface`、`range` の実行時の扱いをどう区別するか。 |
+| Collections | 6 | [`slice: append`](https://tonbiattack.github.io/go-by-tests/go/slice/append-backing-array/) | sliceの共有、`nil`、mapのゼロ値、コピーをどう扱うか。 |
 | Error Handling | 6 | [`error: wrapping`](https://tonbiattack.github.io/go-by-tests/go/errors/wrap-and-is/) | ラップした原因、`defer`、`recover`、closeエラーをどう観測するか。 |
-| Concurrency | 10 | [`context: cancel`](https://tonbiattack.github.io/go-by-tests/go/context/cancel/) | `context`、channel、`sync.Once`、goroutineの境界をどう設計するか。 |
+| Concurrency | 11 | [`context: cancel`](https://tonbiattack.github.io/go-by-tests/go/context/cancel/) | `context`、channel、`sync.Once`、goroutineの境界をどう設計するか。 |
 | Date / Time | 2 | [`time.Time: Equal`](https://tonbiattack.github.io/go-by-tests/go/time/equal-vs-operator/) | 同じ瞬間・期間をどの比較と単位で扱うか。 |
 | Encoding | 3 | [`encoding/json: omitempty`](https://tonbiattack.github.io/go-by-tests/go/encoding/json-omitempty/) | JSONのゼロ値、非公開フィールド、未知フィールドをどう扱うか。 |
 | HTTP | 1 | [`http.Response.Body`](https://tonbiattack.github.io/go-by-tests/go/http/response-body-close/) | HTTPレスポンスのリソースをいつ解放するか。 |
@@ -58,13 +58,14 @@ go test ./...
 
 | コマンド | 目的 |
 |---|---|
-| `go test ./...` | 全34テーマの期待値、panic、エラー、状態遷移を検証する。 |
+| `go test ./...` | 全37テーマの期待値、panic、エラー、状態遷移を検証する。 |
 | `gofmt -w $(find examples -type f -name '*.go' -print)` | `examples/` 配下のGoコードを整形する。 |
 | `pnpm check` | Astroコンポーネントと教材メタデータの型整合性を確認する。 |
+| `pnpm verify:docs` | README と LEARNING_PATH のテーマ数・カテゴリ別件数が `lessons.ts` と一致することを確認する。 |
 | `GITHUB_ACTIONS=true pnpm build` | GitHub Pages用の `/go-by-tests/` サブパスで静的ビルドする。 |
 | `pnpm verify:links` | 静的出力に含まれる内部リンクを検査する。 |
 
-GitHub Actionsでは、Goの整形とテスト、Astroの型検査と静的ビルド、GitHub Pages用リンク検査を順に実行します。各品質ゲートの結果は [Actions](https://github.com/tonbiattack/go-by-tests/actions) で確認できます。
+GitHub Actionsでは、Goの整形とテスト、教材数の整合性検査、Astroの型検査と静的ビルド、GitHub Pages用リンク検査を順に実行します。各品質ゲートの結果は [Actions](https://github.com/tonbiattack/go-by-tests/actions) で確認できます。
 
 ## このリポジトリが保証すること
 

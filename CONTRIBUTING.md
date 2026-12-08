@@ -39,6 +39,7 @@ gofmt -w $(find examples -type f -name '*.go' -print)
 go test ./...
 pnpm install --frozen-lockfile
 pnpm check
+pnpm verify:docs
 GITHUB_ACTIONS=true pnpm build
 pnpm verify:links
 ```

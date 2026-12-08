@@ -7,6 +7,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro check && astro build",
     "verify:links": "node scripts/verify-pages-links.mjs",
+    "verify:docs": "node scripts/verify-doc-counts.mjs",
     "preview": "astro preview --host 0.0.0.0",
     "check": "astro check",
     "test:go": "go test ./..."
