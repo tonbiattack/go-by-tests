@@ -24,7 +24,7 @@ export const lessons: Lesson[] = [
     slug: "string/utf8-length",
     section: "Language",
     title: "string: len は文字数ではなくUTF-8のバイト数を返す",
-    oneLine: "GoのstringはUTF-8バイト列であり、絵文字を含むとlenとrune数は一致しません。",
+    oneLine: "Goのstringはバイト列であり、UTF-8の絵文字を含むとlenとrune数は一致しません。",
     version: "Go 1.22+",
     testName: "絵文字を含む文字列ではバイト数とrune数が異なる",
     sourceFile: "utf8.go",
@@ -74,7 +74,7 @@ export const lessons: Lesson[] = [
     title: "slice: nilと空sliceはJSONで異なる",
     oneLine: "どちらもlenは0ですが、nil sliceはJSONでnull、空sliceは[]になります。",
     version: "Go 1.22+",
-    testName: "nilSliceと空sliceはJSONで異なる値になる",
+    testName: "NilSliceと空sliceはJSONで異なる値になる",
     sourceFile: "nil.go",
     testFile: "nil_test.go",
     sourcePath: "slice/nil.go",
@@ -231,7 +231,7 @@ export const lessons: Lesson[] = [
   {
     slug: "string/builder-copy",
     section: "Language",
-    title: "strings.Builder: 書き込み後にコピーするとpanicになる",
+    title: "strings.Builder: 書き込み後に値をコピーして使うとpanicになる",
     oneLine: "書き込み済みのstrings.Builderを値コピーして再利用すると、実行時にpanicします。",
     version: "Go 1.22+",
     testName: "書き込み後のstringsBuilderをコピーするとpanicになる",
@@ -296,7 +296,7 @@ export const lessons: Lesson[] = [
     slug: "interface/slice-comparison",
     section: "Language",
     title: "interface: sliceを格納した値同士の比較はpanicになる",
-    oneLine: "interface自体は比較可能でも、動的な値がsliceなら==の評価時にpanicします。",
+    oneLine: "interface自体は比較可能でも、動的な型が同じで比較不能な型（sliceなど）なら==の評価時にpanicします。",
     version: "Go 1.22+",
     testName: "Sliceを持つinterface値同士の比較はpanicになる",
     sourceFile: "comparison.go",
@@ -546,7 +546,7 @@ export const lessons: Lesson[] = [
     checks: ["nameと未知のroleを持つJSONをstructへデコードする", "既定のUnmarshalはroleを無視し、厳格なDecoderはエラーを返す"],
     note: "外部入力のスペルミスを検出したい管理APIなどでは、Decoder.DisallowUnknownFieldsを使う判断があります。一方で前方互換性が必要な公開APIでは、未知フィールドを受け入れる契約が適切な場合もあります。",
     tags: ["pitfall", "json", "encoding-json", "decoder", "validation", "api-design"],
-    outcome: "json.Unmarshal → Name: gopher, error: nil\nDisallowUnknownFields → error: unknown field \"role\"",
+    outcome: "json.Unmarshal → Name: gopher, error: nil\nDisallowUnknownFields → error: json: unknown field \"role\"",
   },
   {
     slug: "context/cancel-cause",
@@ -568,10 +568,10 @@ export const lessons: Lesson[] = [
     slug: "values/array-vs-slice", section: "Collections", title: "array と slice: 配列はコピーされsliceは要素を共有する", oneLine: "配列の引数は値として渡り、sliceの要素変更は呼び出し元へ反映されます。", version: "Go 1.22+", testName: "配列は値としてコピーされsliceは要素を共有する", sourceFile: "array_slice.go", testFile: "array_slice_test.go", sourcePath: "values/array_slice.go", testPath: "values/array_slice_test.go", checks: ["配列を変更して返しても元の配列は変わらない", "sliceの要素変更は呼び出し元へ反映される"], note: "arrayとsliceは見た目が似ていますが値共有の契約が違います。", tags: ["pitfall", "array", "slice", "copy"], outcome: "array → [original second]\nslice → [changed second]",
   },
   {
-    slug: "methods/value-vs-pointer-receiver", section: "Language", title: "receiver: value receiverはコピー、pointer receiverは元を更新する", oneLine: "value receiverの変更は呼び出し元へ残らず、pointer receiverの変更は元の値へ反映されます。", version: "Go 1.22+", testName: "valueReceiverはコピーを更新しpointerReceiverは呼び出し元を更新する", sourceFile: "receiver.go", testFile: "receiver_test.go", sourcePath: "methods/receiver.go", testPath: "methods/receiver_test.go", checks: ["value receiverはCounterのコピーを受け取る", "pointer receiverは呼び出し元のCounterを更新する"], note: "状態を更新するメソッドはpointer receiverを選びます。", tags: ["pitfall", "method-set", "pointer", "value"], outcome: "value receiver → 0\npointer receiver → 1",
+    slug: "methods/value-vs-pointer-receiver", section: "Language", title: "receiver: value receiverはコピー、pointer receiverは元を更新する", oneLine: "value receiverの変更は呼び出し元へ残らず、pointer receiverの変更は元の値へ反映されます。", version: "Go 1.22+", testName: "ValueReceiverはコピーを更新しpointerReceiverは呼び出し元を更新する", sourceFile: "receiver.go", testFile: "receiver_test.go", sourcePath: "methods/receiver.go", testPath: "methods/receiver_test.go", checks: ["value receiverはCounterのコピーを受け取る", "pointer receiverは呼び出し元のCounterを更新する"], note: "状態を更新するメソッドはpointer receiverを選びます。", tags: ["pitfall", "method-set", "pointer", "value"], outcome: "value receiver → 0\npointer receiver → 1",
   },
   {
-    slug: "channel/buffered-send", section: "Concurrency", title: "channel: buffered channelは容量まで受信者なしで送信できる", oneLine: "buffered channelは空き容量がある間、受信側を待たずに送信を受け付けます。", version: "Go 1.22+", testName: "bufferedChannelは受信者なしでも容量まで送信できる", sourceFile: "buffered_channel.go", testFile: "buffered_channel_test.go", sourcePath: "concurrency/buffered_channel.go", testPath: "concurrency/buffered_channel_test.go", checks: ["unbuffered channelは受信者なしのselect送信を選べない", "容量1のchannelは一件の送信を受け付ける"], note: "bufferは処理完了の保証ではありません。同期とキューイングを分けて設計します。", tags: ["behavior", "concurrency", "channel", "buffered"], outcome: "buffer 0 → send false\nbuffer 1 → send true",
+    slug: "channel/buffered-send", section: "Concurrency", title: "channel: buffered channelは容量まで受信者なしで送信できる", oneLine: "buffered channelは空き容量がある間、受信側を待たずに送信を受け付けます。", version: "Go 1.22+", testName: "BufferedChannelは受信者なしでも容量まで送信できる", sourceFile: "buffered_channel.go", testFile: "buffered_channel_test.go", sourcePath: "concurrency/buffered_channel.go", testPath: "concurrency/buffered_channel_test.go", checks: ["unbuffered channelは受信者なしのselect送信を選べない", "容量1のchannelは一件の送信を受け付ける"], note: "bufferは処理完了の保証ではありません。同期とキューイングを分けて設計します。", tags: ["behavior", "concurrency", "channel", "buffered"], outcome: "buffer 0 → send false\nbuffer 1 → send true",
   },
 ];
 
